@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT·Claude에 회사 자료 올려도 될까: 모델 학습 끄는 설정과 남는 예외 | AI 활용노트</title>
+<meta name="description" content="ChatGPT '모두를 위한 모델 개선'과 Claude 'AI 모델 개선 지원' 설정을 끄는 방법, 끈 뒤에도 학습·보관에 남는 예외(피드백·안전 검토·보관 기간)를 OpenAI·Anthropic 공식 도움말 기준으로 정리했습니다.">
+<link rel="canonical" href="https://ai.hhoniss.com/posts/ai-model-training-off.html">
+<meta property="og:title" content="ChatGPT·Claude에 회사 자료 올려도 될까: 모델 학습 끄는 설정과 남는 예외">
+<meta property="og:description" content="ChatGPT '모두를 위한 모델 개선'과 Claude 'AI 모델 개선 지원' 설정을 끄는 방법, 끈 뒤에도 학습·보관에 남는 예외(피드백·안전 검토·보관 기간)를 OpenAI·Anthropic 공식 도움말 기준으로 정리했습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ai.hhoniss.com/posts/ai-model-training-off.html">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/rss+xml" title="AI 활용노트" href="https://ai.hhoniss.com/rss.xml">
+<!-- ADSENSE: 승인 후 여기에 애드센스 스크립트를 넣습니다 -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ChatGPT·Claude에 회사 자료 올려도 될까: 모델 학습 끄는 설정과 남는 예외", "description": "ChatGPT '모두를 위한 모델 개선'과 Claude 'AI 모델 개선 지원' 설정을 끄는 방법, 끈 뒤에도 학습·보관에 남는 예외를 OpenAI·Anthropic 공식 도움말 기준으로 정리했습니다.", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Person", "name": "호니스"}, "mainEntityOfPage": "https://ai.hhoniss.com/posts/ai-model-training-off.html", "inLanguage": "ko"}</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">AI 활용노트</a>
+<nav><a href="/">글 목록</a><a href="/about.html">소개</a></nav>
+</div></header>
+<main class="wrap">
+<article>
+<h1>ChatGPT·Claude에 회사 자료 올려도 될까: 모델 학습 끄는 설정과 남는 예외</h1>
+<p class="date">2026년 12월 14일 작성 · 기준일 2026-12-14 · 글 호니스</p>
+<p class="lede">결론부터 말하면, 두 서비스 모두 <b>개인 계정에서 대화를 모델 학습에 쓰지 않도록 끄는 설정</b>이 있습니다. ChatGPT는 <b>설정 → 데이터 제어 → '모두를 위한 모델 개선'</b>을 끄면 되고, 개인 워크스페이스에서는 이 공유가 <b>기본으로 켜져</b> 있습니다. Claude는 <b>설정 → 개인정보 보호 → 'AI 모델 개선 지원'</b>에서 바꿉니다. 다만 <b>끈 뒤에도 남는 예외</b>가 있어서, "껐으니 회사 기밀도 괜찮다"고 단정하기는 어렵습니다.</p>
+<div class="ad-slot"><!-- 상단 광고 --></div>
+
+<nav class="toc"><b>목차</b><ol>
+<li><a href="#s1">두 서비스 설정 한눈에</a></li>
+<li><a href="#s2">ChatGPT — 끄는 방법</a></li>
+<li><a href="#s3">Claude — 끄는 방법</a></li>
+<li><a href="#s4">끈 뒤에도 남는 것 4가지</a></li>
+<li><a href="#s5">임시 채팅·시크릿 채팅</a></li>
+<li><a href="#s6">회사 계정은 규칙이 다르다</a></li>
+<li><a href="#s7">회사 자료 올리기 전 체크리스트</a></li>
+<li><a href="#faq">자주 묻는 질문</a></li>
+</ol></nav>
+<p>회사에서 "업무에 AI 쓰세요"라고 하는 곳이 늘면서, 실제로 막히는 지점은 기능이 아니라 <b>자료를 올려도 되는가</b>입니다. 아래 내용은 <a href="https://help.openai.com/ko-kr/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">OpenAI 도움말 「ChatGPT의 데이터 제어」</a>, <a href="https://help.openai.com/ko-kr/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">「사용자 데이터가 모델 성능 향상을 위해 활용되는 방식」</a>, <a href="https://privacy.claude.com/ko/articles/12109829-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%84%A0-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EB%B3%B4%ED%98%B8-%EC%84%A4%EC%A0%95%EC%9D%84-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%B3%80%EA%B2%BD%ED%95%98%EB%82%98%EC%9A%94" target="_blank" rel="noopener">Anthropic 개인정보 센터</a>를 2026년 12월 14일에 확인해 정리했습니다.</p>
+<figure class="fig"><svg viewBox="0 0 660 404" role="img" aria-label="ChatGPT와 Claude의 학습 설정 위치와 끈 뒤에도 남는 예외" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif"><rect width="660" height="404" rx="18" fill="#f3f6ff"/><text x="330" y="38" text-anchor="middle" font-size="19" font-weight="800" fill="#222">학습에 쓰지 않게 하는 스위치</text><rect x="36" y="58" width="282" height="132" rx="14" fill="#fff" stroke="#c0661d" stroke-width="2"/><text x="56" y="86" font-size="16.5" font-weight="800" fill="#8a4412">ChatGPT</text><text x="56" y="112" font-size="14" font-weight="700" fill="#222">설정 → 데이터 제어</text><text x="56" y="136" font-size="13.5" fill="#555">'모두를 위한 모델 개선' 끄기</text><rect x="56" y="150" width="242" height="26" rx="13" fill="#fff1e2"/><text x="177" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a4412">개인 계정은 기본 사용 설정</text><rect x="342" y="58" width="282" height="132" rx="14" fill="#fff" stroke="#2f5bd3" stroke-width="2"/><text x="362" y="86" font-size="16.5" font-weight="800" fill="#1e3f9e">Claude</text><text x="362" y="112" font-size="14" font-weight="700" fill="#222">설정 → 개인정보 보호</text><text x="362" y="136" font-size="13.5" fill="#555">'AI 모델 개선 지원' 끄기</text><rect x="362" y="150" width="242" height="26" rx="13" fill="#e9efff"/><text x="483" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3f9e">허용한 경우에만 사용</text><rect x="36" y="206" width="588" height="118" rx="14" fill="#fff" stroke="#c9ced8" stroke-width="1.5"/><text x="56" y="232" font-size="15.5" font-weight="800" fill="#222">그래도 남는 것</text><circle cx="62" cy="256" r="4" fill="#b03a2e"/><text x="78" y="261" font-size="13.5" fill="#444">이미 진행·완료된 학습과 이미 학습된 모델</text><circle cx="62" cy="280" r="4" fill="#b03a2e"/><text x="78" y="285" font-size="13.5" fill="#444">좋아요·싫어요 피드백을 남기면 그 대화 전체</text><circle cx="62" cy="304" r="4" fill="#b03a2e"/><text x="78" y="309" font-size="13.5" fill="#444">안전 검토에 걸린 대화 · 저장된 대화와 보관 기간</text><text x="330" y="348" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3f9e">민감한 자료는 설정을 끈 상태 + 임시(시크릿) 채팅으로</text><text x="330" y="376" text-anchor="middle" font-size="12.5" fill="#777">※ 회사 규정이 우선입니다. 메뉴 이름은 요금제·앱 버전에 따라 다를 수 있습니다.</text></svg><figcaption>그림 1. 두 서비스의 학습 설정 위치와, 설정을 꺼도 남는 예외</figcaption></figure>
+
+<h2 id="s1">두 서비스 설정 한눈에</h2>
+<table><thead><tr><th>구분</th><th>ChatGPT</th><th>Claude</th></tr></thead><tbody>
+<tr><td>설정 이름</td><td>'모두를 위한 모델 개선'</td><td>'AI 모델 개선 지원'(영문 Help improve our AI models)</td></tr>
+<tr><td>찾아가는 길</td><td>프로필 메뉴 → <b>설정</b> → <b>데이터 제어</b></td><td>설정 메뉴에서 이름 → <b>Settings</b> → <b>Privacy</b>(개인정보 보호)</td></tr>
+<tr><td>개인 계정 기본값</td><td>Free·Plus·Pro 개인 워크스페이스는 <b>데이터 공유가 기본 사용 설정</b></td><td>공식 문서는 '허용하기로 <b>선택한 경우</b>'에 사용한다고 설명</td></tr>
+<tr><td>끄면</td><td>새 대화가 모델 학습에 사용되지 않음</td><td>새 채팅·코딩 세션이 향후 학습에 사용되지 않음</td></tr>
+</tbody></table>
+<p>가장 자주 하는 오해가 "무료니까 어차피 학습에 쓴다"입니다. 무료든 유료든 <b>개인 계정은 설정에서 바꿀 수 있습니다.</b> 반대로 "유료면 자동으로 안전하다"도 아닙니다. ChatGPT는 Plus·Pro도 개인 워크스페이스라서 공유가 기본으로 켜져 있습니다.</p>
+
+<div class="ad-slot"><!-- 중단 광고 --></div>
+<h2 id="s2">ChatGPT — 끄는 방법</h2>
+<p>OpenAI 도움말이 안내하는 순서는 기기별로 같고, 들어가는 위치만 다릅니다.</p>
+<ul>
+<li><b>웹(로그인 상태)</b> — 프로필 메뉴 열기 → <b>설정</b> → <b>데이터 제어</b> → <b>'모두를 위한 모델 개선'</b> 끄기</li>
+<li><b>iOS·Android</b> — 홈 탭에서 사이드바 열기 → 프로필 아이콘 → <b>설정</b> → <b>데이터 제어</b> → 같은 항목 끄기</li>
+<li><b>로그아웃 상태</b> — 설정을 열어 같은 항목을 끄면 되고, 이 선택은 <b>그 브라우저에 저장</b>됩니다</li>
+</ul>
+<p>로그인 상태에서 끄면 웹과 모바일 <b>양쪽 계정에 함께</b> 적용됩니다. ChatGPT에서 코드 작업을 하는 Codex를 쓴다면 그 대화에도 같은 설정이 적용되니, 한 번만 바꾸면 됩니다.</p>
+<p>설정 항목이 안 보이거나 바꿀 수 없다면, 워크스페이스 관리자 설정이나 보호자 설정이 걸려 있을 수 있습니다. OpenAI는 "부모·보호자 설정과 워크스페이스 제어 기능에 따라 이 설정을 변경하지 못할 수 있다"고 안내합니다.</p>
+
+<h2 id="s3">Claude — 끄는 방법</h2>
+<p>Anthropic 개인정보 센터의 안내는 다음과 같습니다. 컴퓨터와 모바일 모두 <b>Settings → Privacy</b>까지 들어간 뒤, <b>'AI 모델 개선 지원'</b> 항목의 버튼을 눌러 켜고 끕니다.</p>
+<ol>
+<li>설정 메뉴에서 자기 이름을 고르고 드롭다운 버튼을 누릅니다.</li>
+<li><b>Settings</b>를 선택합니다.</li>
+<li><b>Privacy</b>(개인정보 보호)를 선택합니다.</li>
+<li><b>AI 모델 개선 지원</b> 아래 버튼을 눌러 끕니다.</li>
+</ol>
+<p>이 설정은 <b>Claude Free·Pro·Max 같은 소비자 요금제</b>와, 그 계정으로 쓰는 Claude Code에 적용됩니다. Claude Code 문서도 "개인 사용자는 향후 모델 개선에 데이터 사용을 허용할지 선택할 수 있다"고 안내합니다.</p>
+
+<h2 id="s4">끈 뒤에도 남는 것 4가지</h2>
+<p>설정을 끄면 <b>앞으로의 대화</b>는 학습에서 빠집니다. 하지만 아래 네 가지는 그대로 남습니다.</p>
+<table><thead><tr><th>남는 것</th><th>ChatGPT</th><th>Claude</th></tr></thead><tbody>
+<tr><td>이미 진행·완료된 학습</td><td>옵트아웃 이후 <b>새로운</b> 대화가 대상에서 빠짐</td><td>이미 시작된 학습과 이미 학습된 모델에는 데이터가 포함</td></tr>
+<tr><td>피드백</td><td>좋아요·싫어요를 남기면 <b>그 피드백과 관련된 대화 전체</b>가 학습에 사용될 수 있음</td><td>피드백은 보안 백엔드에 <b>최대 5년</b> 보관되며 모델 훈련에 사용될 수 있음</td></tr>
+<tr><td>안전 검토</td><td>고위험 상황에서 더 안전하게 답하기 위한 <b>제한적인 안전 관련 맥락</b>은 메모리·개인화를 꺼도 별개로 활용됨</td><td>안전 분류기가 표시한 대화는 내부 안전 모델 개선·유해 콘텐츠 탐지·정책 집행에 사용될 수 있음</td></tr>
+<tr><td>저장된 대화</td><td>설정을 꺼도 저장된 채팅은 <b>삭제되거나 숨겨지지 않음</b></td><td>학습을 허용한 경우 식별 해제된 형식으로 <b>최대 5년</b> 보관될 수 있음</td></tr>
+</tbody></table>
+<p>실무에서 가장 놓치기 쉬운 것이 <b>피드백</b>입니다. 답변이 마음에 들어 좋아요를 누르는 순간, 그 대화 전체가 학습 대상이 될 수 있습니다. 민감한 자료를 다룬 대화라면 피드백 버튼은 누르지 않는 편이 안전합니다.</p>
+
+<h2 id="s5">임시 채팅·시크릿 채팅</h2>
+<p>두 서비스 모두 <b>기록을 남기지 않는 대화 모드</b>를 따로 두고 있습니다. 한 번만 상담하고 싶은 자료는 이 모드가 낫습니다.</p>
+<ul>
+<li><b>ChatGPT 임시 채팅</b> — 채팅 기록에 표시되지 않고, 메모리를 만들거나 업데이트하지 않으며, <b>모델 개선에 사용되지 않습니다.</b> 다만 안전을 위해 <b>최대 30일</b> 보관될 수 있습니다. 나중에 저장하면 일반 채팅으로 바뀌면서 계정 설정이 적용됩니다.</li>
+<li><b>Claude 시크릿 채팅</b> — 개인정보 설정에서 모델 개선을 켜 두었더라도 <b>Claude 개선에 사용되지 않습니다.</b></li>
+</ul>
+<p>둘 다 '지우는 기능'이 아니라 '남기지 않는 모드'입니다. 회사 자료를 잠깐 검토받는 용도로는 적합하지만, 대화를 이어서 계속 쓰고 싶을 때는 일반 채팅을 써야 합니다.</p>
+
+<h2 id="s6">회사 계정은 규칙이 다르다</h2>
+<p>회사가 계정을 준 경우에는 개인이 설정을 바꾸는 문제가 아닙니다. 두 서비스 모두 업무용 워크스페이스는 <b>기본적으로 학습에 사용하지 않는다</b>고 안내합니다.</p>
+<table><thead><tr><th>구분</th><th>모델 학습</th></tr></thead><tbody>
+<tr><td>ChatGPT Business·Enterprise·Edu</td><td>기본적으로 <b>사용하지 않음</b></td></tr>
+<tr><td>ChatGPT API</td><td>기본적으로 <b>사용하지 않음</b>. 다만 일부 API 고객의 콘텐츠는 남용 방지를 위한 안전 분류기 학습과 안전성 평가에 사용될 수 있음</td></tr>
+<tr><td>Claude Team·Enterprise, API</td><td>상업 약관에 따라 <b>학습에 사용하지 않음</b></td></tr>
+<tr><td>개인 계정(Free·Plus·Pro / Free·Pro·Max)</td><td>설정에서 사용자가 선택</td></tr>
+</tbody></table>
+<p>즉 회사 워크스페이스 계정으로 회사 자료를 다루는 것이 개인 계정으로 올리는 것보다 안전합니다. 회사에서 계정을 안 주는데 업무 자료를 AI로 처리해야 한다면, 그 자체를 회사에 먼저 알리는 것이 순서입니다.</p>
+
+<h2 id="s7">회사 자료 올리기 전 체크리스트</h2>
+<ol>
+<li><b>회사 규정을 먼저 확인</b> — AI 사용 금지·자료 반출 금지 조항이 있으면 설정과 무관하게 올리면 안 됩니다.</li>
+<li><b>어느 계정인지 확인</b> — 회사 워크스페이스인지, 개인 계정인지. 개인 계정이면 학습 설정이 기본으로 켜져 있을 수 있습니다.</li>
+<li><b>개인 계정이면 학습 설정 끄기</b> — ChatGPT는 '모두를 위한 모델 개선', Claude는 'AI 모델 개선 지원'.</li>
+<li><b>민감한 자료는 임시·시크릿 채팅으로</b> — 두 모드 모두 모델 학습에서 빠집니다.</li>
+<li><b>개인정보는 가리고 올리기</b> — 고객 이름·연락처·계약 금액은 예시로 바꿔 넣는 편이 안전합니다.</li>
+<li><b>피드백 버튼은 신중하게</b> — 좋아요·싫어요 한 번에 대화 전체가 학습 대상이 될 수 있습니다.</li>
+</ol>
+<p>설정을 끄는 것은 <b>필요조건이지 충분조건이 아닙니다.</b> "학습은 안 하는데 저장은 된다"는 점, 회사 규정이 우선이라는 점을 함께 기억해 두세요.</p>
+
+<div class="ad-slot"><!-- 하단 광고 --></div>
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>학습 설정을 끄면 대화 기록도 삭제되나요?</h3>
+<p>아니요. 두 서비스 모두 설정과 저장은 별개입니다. OpenAI는 "모델 학습을 끄면 내 채팅이 삭제되나요?"라는 질문에 "아니요, 콘텐츠를 삭제하려면 채팅이나 계정을 별도로 삭제해야 한다"고 답합니다. 기록을 지우려면 대화를 직접 삭제하세요.</p>
+<h3>끄면 예전 대화도 학습에서 빠지나요?</h3>
+<p>서비스마다 다릅니다. OpenAI는 옵트아웃한 뒤 <b>새로운 대화</b>를 사용하지 않는다고 설명하고, Anthropic은 이전에 저장된 채팅도 <b>향후 학습 실행</b>에는 사용하지 않는다고 설명합니다. 다만 양쪽 모두 이미 진행 중이거나 완료된 학습, 이미 학습된 모델에서 데이터를 빼내지는 못합니다.</p>
+<h3>회사에서 준 ChatGPT 계정인데 설정을 꺼야 하나요?</h3>
+<p>Business·Enterprise·Edu 워크스페이스는 기본적으로 콘텐츠를 모델 학습에 사용하지 않습니다. 개인이 임의로 바꾸기보다 회사 보안 담당자나 관리자 안내를 따르는 것이 맞습니다.</p>
+
+<h2>참고한 공식 자료</h2>
+<ul class="sources"><li><a href="https://help.openai.com/ko-kr/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">OpenAI 도움말 - ChatGPT의 데이터 제어 (설정 경로·임시 채팅·기본값)</a></li><li><a href="https://help.openai.com/ko-kr/articles/5722486-how-your-data-is-used-to-improve-model-performance" target="_blank" rel="noopener">OpenAI 도움말 - 사용자 데이터가 모델 성능 향상을 위해 활용되는 방식 (피드백·API)</a></li><li><a href="https://privacy.claude.com/ko/articles/12109829-%EB%AA%A8%EB%8D%B8-%EA%B0%9C%EC%84%A0-%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4-%EB%B3%B4%ED%98%B8-%EC%84%A4%EC%A0%95%EC%9D%84-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%B3%80%EA%B2%BD%ED%95%98%EB%82%98%EC%9A%94" target="_blank" rel="noopener">Anthropic 개인정보 센터 - 모델 개선 개인정보 보호 설정 변경 방법</a></li><li><a href="https://privacy.claude.com/ko/articles/10023580-%EB%82%B4-%EB%8D%B0%EC%9D%B4%ED%84%B0%EA%B0%80-%EB%AA%A8%EB%8D%B8-%ED%9B%88%EB%A0%A8%EC%97%90-%EC%82%AC%EC%9A%A9%EB%90%98%EB%82%98%EC%9A%94" target="_blank" rel="noopener">Anthropic 개인정보 센터 - 내 데이터가 모델 훈련에 사용되나요 (시크릿 채팅·안전 검토)</a></li><li><a href="https://privacy.claude.com/ko/articles/10023548-%EB%8B%B9%EC%8B%A0%EC%9D%98-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%A5%BC-%EC%96%BC%EB%A7%88%EB%82%98-%EC%98%A4%EB%9E%98-%EB%B3%B4%EA%B4%80%ED%95%98%EB%82%98%EC%9A%94" target="_blank" rel="noopener">Anthropic 개인정보 센터 - 당신의 데이터를 얼마나 오래 보관하나요 (최대 5년)</a></li><li><a href="https://code.claude.com/docs/ko/data-usage" target="_blank" rel="noopener">Claude Code 문서 - 데이터 사용 (개인·상업 사용자 학습 정책)</a></li></ul>
+<div class="related"><b>함께 보면 좋은 글</b><ul><li><a href="/posts/claude-vs-chatgpt-pricing.html">Claude vs ChatGPT 무료·유료 요금제 차이, 직장인 선택 기준 (2026년 12월)</a></li><li><a href="/posts/claude-free-plan.html">Claude 무료로 쓸 수 있는 범위 총정리 (2026년 12월 기준)</a></li><li><a href="https://job.hhoniss.com/posts/side-income-health-insurance.html">부업 소득 건강보험료 계산·확인 방법 (직장인 부업노트)</a></li></ul></div>
+<p class="disclaimer">설정 이름과 경로, 정책은 서비스와 요금제, 앱 버전에 따라 달라질 수 있습니다. 회사 자료를 다룰 때는 회사 보안 규정이 우선이며, 이 글은 일반적인 정보 제공을 목적으로 합니다. 이 글은 AI 도구의 도움을 받아 정리했으며, 공식 자료를 확인한 뒤 발행했습니다.</p>
+</article>
+</main>
+<footer><div class="wrap">
+<p>© 2026 호니스 · AI 활용노트</p>
+<p><a href="/about.html">소개·문의</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="https://hhoniss.com">호니스 생활노트</a></p>
+</div></footer>
+</body>
+</html>
